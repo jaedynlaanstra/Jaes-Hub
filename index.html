@@ -7890,7 +7890,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v307';
+var BUILD='v308';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -15322,13 +15322,28 @@ ZM.zwish={html:function(m){var x=m.id&&zItem(classById(m.cid),m.id);
 
 /* Applications / Resources: your links as app tiles, plus files */
 function zAppsPage(c){
- var L=c.links||[],F=FILES[c.id]||[];
- var tiles=L.length?'<div class="zapps">'+L.map(function(l,i){return '<div class="zapp"><a href="'+esc(l.url)+'" target="_blank" rel="noopener" data-phoneapp="1">'+q101Icon(l.url,l.title,l.icon,l.pinned)+'<span>'+esc(l.title)+'</span></a><button class="cpdots" data-sheet="link" data-i="'+i+'" data-c="'+c.id+'" aria-label="More options for '+esc(l.title)+'">'+CP_ICO.more+'</button></div>'}).join('')+'</div>'
-  :'<p class="zempty">Add the apps and sites you open most, like your email, schedule or bank. They open with one tap.</p>';
+ // v308: same look as the School Applications page (Jae likes it best); the apps are this page's own links
+ var L=c.links||[],F=FILES[c.id]||[],q=(view.appQ||'').trim().toLowerCase(),col=cpVarRefs(['kapp']),real=cpSiteColors('apps');
+ var shown=L.map(function(l,i){return {l:l,i:i}}).filter(function(x){return !q||((x.l.title||'')+' '+(x.l.url||'')).toLowerCase().indexOf(q)>-1});
+ var A='<section class="cpsec" id="k-apps">'+cpHead('kapp',col.kapp,esc(c.name),L.length?L.length+'':'',view.appEdit?'Tap any app to change its name, address or picture':'The sites and apps you open every day',
+   (L.length?'<label class="cpsearch">'+CP_ICO.search+'<input type="text" id="appsearch" placeholder="Search your apps" value="'+esc(view.appQ||'')+'"></label>':'')
+   +(L.length?'<button class="cpbtn2" data-appedit="1">'+(view.appEdit?'Done':'Edit')+'</button>':'')
+   +cpBtn(col.kapp,'+ Add','data-add="link" data-c="'+c.id+'"'));
+ if(!L.length)A+='<div class="cpempty">Nothing here yet. Add the apps and sites you open most, like your email, schedule or bank.</div>';
+ else if(!shown.length)A+='<div class="cpempty">No apps match.</div>';
+ else A+='<div class="cpapps">'+shown.map(function(x){
+  var l=x.l,ic=q101Icon(l.url,l.title,l.icon,l.pinned);
+  if(view.appEdit)return '<button class="cpapp editing" data-sheet="link" data-i="'+x.i+'" data-c="'+c.id+'"><span class="cpappic">'+ic+'</span><span class="cpappnm">'+esc(l.title)+'</span><span class="cpapphost">Tap to edit</span></button>';
+  return '<a class="cpapp" data-phoneapp="1" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span class="cpappic">'+ic+'</span><span class="cpappnm">'+esc(l.title)+'</span><span class="cpapphost">'+esc(cpHost(l.url))+'</span></a>';
+ }).join('')+'</div>';
+ A+='</section>';
+ // files stay on the page (nothing is hidden), in the same section style
  var files=F.map(function(f,i){var nm=f.kind==='pdf'?'<a class="cpitemname" href="#" data-mkopen="'+i+'" data-c="'+c.id+'">'+esc(f.name)+'</a>':'<a class="cpitemname" href="#" data-openfile="'+i+'" data-c="'+c.id+'">'+esc(f.name)+'</a>';
   return '<div class="cpitem">'+cpTile(cpFileLabel(f),f.icon)+'<span class="cpitemtext">'+nm+'</span><button class="cpdots" data-sheet="file" data-i="'+i+'" data-c="'+c.id+'" aria-label="More options">'+CP_ICO.more+'</button></div>'}).join('');
- return zCard(esc(c.name),'grid',L.length+' link'+(L.length===1?'':'s')+' · <button class="zlink" data-add="link" data-c="'+c.id+'">+ Add a link</button>',tiles)
-  +zCard('Files','note','<label class="zlink">+ Upload<input type="file" multiple data-file="'+c.id+'" style="display:none"></label>',files||'<p class="zempty">Handbooks, forms and templates you want close by.</p>');
+ var B='<section class="cpsec" id="k-appfiles">'+cpHead('kapp',col.kapp,'Files',F.length?F.length+'':'','Handbooks, forms and templates you want close by',
+   '<label class="cpbtn" style="background:'+col.kapp.c+'">+ Upload<input type="file" multiple data-file="'+c.id+'" style="display:none"></label>')
+  +(F.length?'<div class="q308files">'+files+'</div>':'<div class="cpempty">No files yet.</div>')+'</section>';
+ return '<div class="cpsplit cpwide" style="'+cpVarStyle(real)+'"><div class="cpmain">'+A+B+'</div></div>';
 }
 
 /* Notes: typed notes, and pages to write on with a Pencil (the same note paper as class chapters) */
@@ -18335,7 +18350,7 @@ zListPage=function(c){
  return _q10List(c);
 };
 var _q12Apps=_q11Apps;
-zAppsPage=function(c){var h=_q12Apps(c),i=h.indexOf('<section class="zcard',5);return i>0?h.slice(0,i)+z3MostUsed(c)+h.slice(i):h+z3MostUsed(c)};
+// v308: the Most used card is gone from Applications pages (they now match the School page)
 // Home: the "Today" ring card comes off again (and isn't offered as a widget)
 q11Migrate=function(){};
 delete WDEF.today1c;
