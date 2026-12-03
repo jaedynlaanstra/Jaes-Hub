@@ -6267,7 +6267,7 @@ html.tbkon,html.tbkon body{overflow:hidden}
 .tbkpanel:hover{background:#F1EFEA;color:#33312C!important}
 .tbkpanel.on{color:#33312C!important}
 .tbkcol{width:12px;height:16px;border-radius:2px 4px 4px 2px;flex:none}
-.tbkttl{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}
+.tbkttl{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 button.tbkren{appearance:none;background:none;border:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;border-radius:8px;padding:3px 18px 3px 6px;margin:0 0 0 -6px}
 button.tbkren:hover{background:rgba(127,127,127,.12)}
 .tbkfill{flex:1 1 0;min-width:0}
@@ -7581,6 +7581,18 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
  .q109gadd .q109addb{height:42px}
 }
 .q109gls .zlink{align-self:flex-start}
+/* v309: Personal menu by type, and the All pages view */
+.side .q110pin{font-size:11px;color:var(--sideSoft,#A49D90);padding:22px 10px 7px;letter-spacing:.05em;margin:0}
+.side .slabel.q110grp::after{content:attr(data-n);margin-left:auto;padding-right:6px;font-variant-numeric:tabular-nums;opacity:.85}
+.q110all{display:flex;flex-direction:column;gap:26px}
+.q110eye{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:0 0 10px}
+.q110grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.q110tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:16px;border:0;text-align:left;cursor:pointer;font:inherit;min-height:112px}
+.q110tile:hover{filter:brightness(.97)}
+.q110ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.q110tile b{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.q110tile small{font-size:12px;margin-top:-4px}
+@media (max-width:480px){.q110grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.q110tile{min-height:100px;padding:12px}}
 </style>
 </head>
 <body>
@@ -7890,7 +7902,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v308';
+var BUILD='v310';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -10100,7 +10112,7 @@ function render(){
  var c=(view.page==='class'||view.page==='page')?classById(view.classId):null;
  if(curSpace()!=='school'&&S.spacesInit&&!S.spacesInit[curSpace()])ensureSpace(curSpace());
  var head=c?pal(c.color):{bg:'var(--hdr)',ink:'var(--hdrInk)',ink2:'var(--hdrInk2)',bar:'var(--hdrBar)'};
- var title=c?c.name:({apps:'Applications',install:'Get the app',calendar:'Calendar',professors:'People',plan:'Plan my week'}[view.page]||S.owner);
+ var title=c?c.name:({apps:'Applications',install:'Get the app',calendar:'Calendar',professors:'People',plan:'Plan my week',q110all:'All pages'}[view.page]||S.owner);
  var eyebrow=c?(c.kind?spaceById(c.space).name:[c.code,c.day,c.room].filter(Boolean).join(' \u00b7 ')):(curSpace()==='school'?S.term:spaceById(curSpace()).name);
  var sub='';
  var ovPage=!!(c&&c.cover&&(view.page==='class'||view.page==='page')&&view.repos!==coverKey(c));
@@ -10111,6 +10123,7 @@ function render(){
  else if(view.page==='classes')body=viewClasses();
  else if(view.page==='calendar')body=viewCalendar();
  else if(view.page==='plan')body=viewPlan();
+ else if(view.page==='q110all')body=q110All();
  else if(view.page==='professors')body=viewProfessors();
  else if(view.page==='apps')body=viewApps();
  else if(view.page==='install')body=viewInstall();
@@ -10388,7 +10401,7 @@ function sideItem(attr,key,label,on){
  if(attr==='data-opencolours'&&label==='Colours')label='Look and feel';
  if(attr==='data-go'&&key==='install')return '<div class="sitem sico q43get'+(on?' on':'')+'" data-go="install"><span class="sic">'+zI(ZIC.mobile,17)+'</span><span class="nm2">'+esc(label)+'</span><button type="button" class="q43gx" data-q43gx="1" aria-label="Hide Get the app" title="Hide this">×</button></div>';
  var ic=null;
- if(attr==='data-go')ic={home:ZIC.home,calendar:ZIC.cal,plan:ZIC.list,professors:ZIC.people,apps:ZIC.grid,install:ZIC.plus}[key];
+ if(attr==='data-go')ic={home:ZIC.home,calendar:ZIC.cal,plan:ZIC.list,professors:ZIC.people,apps:ZIC.grid,install:ZIC.plus,q110all:ZIC.dots}[key];
  else if(attr==='data-add')ic=key==='settings'?ZIC.gear:key==='class'?ZIC.plus:null;
  else if(attr==='data-opencolours')ic=ZIC.palette;
  else if(attr==='data-znew')ic=ZIC.plus;
@@ -15845,12 +15858,22 @@ spaceSidebar=function(){
   +'<div class="sidescroll">'
   +sideItem('data-go','home','Home',view.page==='home')
   +sideItem('data-go','calendar','Calendar',view.page==='calendar')
-  +sideItem('data-go','plan','Plan my week',view.page==='plan')
-  +'<p class="slabel">Pages</p>';
- pages.forEach(function(c){
+  +sideItem('data-go','plan','Plan my week',view.page==='plan');
+ function row(c){
   var on=view.page==='page'&&view.classId===c.id,k=KINDS[c.kind]||{},pp=defPal(c.color);
-  h+='<div class="sitem sico'+(on?' on':'')+'" data-open="'+c.id+'"><span class="sic pg" style="--pgc:'+pp.bar+'">'+zI(ZIC[k.ico]||ZIC.note,15)+'</span><span class="nm2">'+esc(c.name)+'</span></div>';
- });
+  return '<div class="sitem sico'+(on?' on':'')+'" data-open="'+c.id+'"><span class="sic pg" style="--pgc:'+pp.bar+'">'+zI(ZIC[k.ico]||ZIC.note,15)+'</span><span class="nm2">'+esc(c.name)+'</span></div>';
+ }
+ // v309: Personal with lots of pages: kept (pinned) pages on top, the rest in folding groups by page type, then All pages
+ var G=q110Groups(sp);
+ if(G){
+  var kept=pages.filter(function(c){return q76Kept(c.id)});
+  if(kept.length)h+='<p class="q110pin">Pinned</p>'+kept.map(row).join('');
+  G.forEach(function(g){h+='<p class="slabel q110grp" data-n="'+g.pages.length+'">'+esc(g.name)+'</p>'+g.pages.map(row).join('')});
+  h+='<p class="slabel"></p>'+sideItem('data-go','q110all','All pages',view.page==='q110all');
+ }else{
+  h+='<p class="slabel">Pages</p>';
+  pages.forEach(function(c){h+=row(c)});
+ }
  h+=sideItem('data-znew','1','New page',false)+'</div>';
  h+='<div class="sidefoot">'+(q42ShowGet()?sideItem('data-go','install','Get the app',view.page==='install'):'')+sideItem('data-opencolours','1','Colours',false)+sideItem('data-add','settings','Settings',false)+'</div>';
  return h+'</aside>';
@@ -19227,7 +19250,7 @@ WDEF.profile.r=function(){return q17Profile()};
 /* ---------- the menu: tap "Pages" (or "Classes") to open or close that list; the page you're on stays ---------- */
 function q19SideKey(l){return 'hub:sideshut2:'+curSpace()+':'+l.textContent.trim().toLowerCase()}
 /* v294: Pages starts open and Classes starts closed until you change them */
-function q19Shut(l){var v=null;try{v=localStorage.getItem(q19SideKey(l))}catch(e){}return v==='1'||(v==null&&l.textContent.trim().toLowerCase()==='classes')}
+function q19Shut(l){var v=null;try{v=localStorage.getItem(q19SideKey(l))}catch(e){}return v==='1'||(v==null&&(l.textContent.trim().toLowerCase()==='classes'||l.classList.contains('q110grp')))} /* v309: Personal's type groups start folded too */
 function q19Side(){
  document.querySelectorAll('.side .slabel').forEach(function(l){
   // a blank label is only a gap (above "Add a class"): never a fold-up heading, and what follows always shows
@@ -29852,6 +29875,38 @@ render=function(){
  setTimeout(function(){try{q109Pins()}catch(e){}},60);
  return r};
 var q109RT=0;window.addEventListener('resize',function(){clearTimeout(q109RT);q109RT=setTimeout(function(){try{q109Pins()}catch(e){}},80)});
+
+/* v309: Personal menu by type (prefix q110). Jae: the Personal menu "looks like it has a million pages". When Personal has
+   Q110MIN or more pages that aren't kept, spaceSidebar shows: kept pages (Look and feel > Menu > Keep in side bar) under
+   "Pinned", then the rest in folding groups by page type (q19 folds them; groups start shut, the page you're on always shows),
+   then All pages: every page as a tile, by group. Fewer pages: the old flat "Pages" list. Nothing is stored; it's how pages show. */
+var Q110MIN=7;
+var Q110G=[['Everyday',['todo','projects','notes','apps','textbooks','clients']],['Money',['budget','shifts','wishlist']],
+ ['Home and food',['groceries','meals']],['Health',['habits','mood','health']],['Free time',['reading']]];
+function q110Sort(pages){
+ var out=Q110G.map(function(g){return {name:g[0],pages:[]}}),other={name:'Other',pages:[]};
+ pages.forEach(function(c){
+  for(var i=0;i<Q110G.length;i++)if(Q110G[i][1].indexOf(c.kind)>-1){out[i].pages.push(c);return}
+  other.pages.push(c);
+ });
+ return out.concat([other]).filter(function(g){return g.pages.length});
+}
+function q110Groups(sp){
+ if(sp!=='personal')return null;
+ var rest=spacePages(sp).filter(function(c){return !q76Kept(c.id)});
+ return rest.length>=Q110MIN?q110Sort(rest):null;
+}
+function q110All(){
+ var G=q110Sort(spacePages(curSpace()));
+ if(!G.length)return '<p class="zempty">No pages yet.</p>';
+ return '<div class="q110all">'+G.map(function(g){
+  return '<section class="q110sec"><p class="q110eye">'+esc(g.name)+'</p><div class="q110grid">'+g.pages.map(function(c){
+   var p=pal(c.color),k=KINDS[c.kind]||{};
+   return '<button type="button" class="q110tile" data-open="'+c.id+'" style="background:'+p.bg+';color:'+p.ink+'">'
+    +'<span class="q110ic" style="background:'+p.bar+'">'+zI(ZIC[k.ico]||ZIC.note,18)+'</span>'
+    +'<b>'+esc(c.name)+'</b>'+(k.name&&k.name!==c.name?'<small style="color:'+p.ink2+'">'+esc(k.name)+'</small>':'')+'</button>'}).join('')
+   +'</div></section>'}).join('')+'</div>';
+}
 try{spBoot()}catch(e){}
 load();
 setTimeout(function(){try{if(view.page==='home')spPoll(true)}catch(e){}},1500);
