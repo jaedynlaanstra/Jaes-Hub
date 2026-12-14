@@ -6716,6 +6716,16 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 /* v315: a gift's tick circle uses that person's colour (the same colour as their card), not green */
 .q109gc .q109gr .q109ck{border-color:var(--gk2,#cfcac0)}
 .q109gc .q109gr .q109ck.y{background:var(--gk,#8fae94);border-color:var(--gk,#8fae94)}
+/* v317: the Spent row wears a light version of the person's colour; the colour picker in a person's menu */
+.q109gc .q109gft{border-top:0;border-radius:0 0 17px 17px;font-weight:500}
+.q109gc .q109gft b{color:inherit;font-size:16px;font-weight:600}
+.q109sws{display:flex;flex-wrap:wrap;gap:12px 8px;margin-top:4px}
+.q109sws .q109sw{margin:0!important;padding:0;height:auto!important;line-height:1.25;text-transform:none;letter-spacing:0;font-weight:400;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;width:48px;font-size:11.5px;color:var(--ink2,#6f6a5e)}
+.q109sws .q109sw input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none}
+.q109sws .q109sw i{display:block;flex-shrink:0;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.q109sw.auto i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)!important}
+.q109sw input:checked+i{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--ink2,#6f6a5e)}
+.q109sw input:focus-visible+i{outline:2px solid var(--ink2,#6f6a5e);outline-offset:4px}
 .q109gr.y .q109tt{text-decoration:line-through;color:#a19d93}
 .q109gr .q109ib{color:#8a857a;margin-top:-3px}
 .q109gr .q109ib:hover{background:#f6f4ef}
@@ -7038,6 +7048,11 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 .q112 .q113clr2{font-size:12.5px;color:var(--accInk);white-space:nowrap}.q112 .q113clr2:hover{opacity:.72}
 .q112m .q113sdd{font:inherit;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;min-height:0;cursor:pointer;color:#33312C;margin:0 0 10px}.q112m .q113sdd b{font-weight:500;font-size:17px}
 .q113smenu{display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:12px;background:#F7F5F1;margin:0 0 10px}.q113smenu .q113pr.on{background:#fff}
+/* v317: the list picker in the full Shopping list floats over the list and scrolls, so the window never grows or jumps */
+.q113sddw{position:relative}
+.q113sddw .q113smenu{position:absolute;top:calc(100% - 4px);left:0;z-index:5;width:min(280px,100%);max-height:min(260px,45vh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #ECE8E1;box-shadow:0 10px 30px rgba(40,36,30,.14);margin:0}
+.q113sddw .q113smenu .q113pr{flex-shrink:0}
+.q113sddw .q113smenu .q113pr.on{background:#F3F1EC}
 .q113seg{display:inline-flex;background:#F3F1EC;border-radius:99px;padding:2px;margin:0 0 10px}
 .q113seg button{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:99px;border:0;background:none;color:#6B675F;min-height:0;cursor:pointer}.q113seg button.on{background:#fff;color:#33312C;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .q113shd{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#8A857B;padding:12px 0 2px}
@@ -7616,7 +7631,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v316';
+var BUILD='v318';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -28715,7 +28730,7 @@ function q109Gifts(c){
  if(!order.length)return add+'<div class="q109bar"><span></span>'+pbtn+'</div>'+pbox+'<section class="q109gempty">'+zI(Q109GIFT,28)+'<b>Gift ideas, all in one place</b><p>Add an idea and who it’s for, or add your people first with + Add person. Each person gets their own card, and you can tick an idea off once you’ve bought it.</p></section>';
  order.sort(function(a,b){if((a==='anyone')!==(b==='anyone'))return a==='anyone'?1:-1;return by[a].name.localeCompare(by[b].name)});
  var bought=G.filter(function(g){return g.got}).length;
- var cards=order.map(function(k){var p=by[k],open=p.L.filter(function(g){return !g.got}),got=p.L.filter(function(g){return g.got}),hue=zWishHue(p.name);
+ var cards=order.map(function(k){var p=by[k],open=p.L.filter(function(g){return !g.got}),got=p.L.filter(function(g){return g.got}),hue=q109HueOf(p.p,p.name);
   var tint='hsl('+hue+' 32% 93%)',ink='hsl('+hue+' 24% 38%)',key=encodeURIComponent(p.name).replace(/%/g,'~'),adding=V.gadd===k;
   var row=function(g){var links=(g.links||[]).filter(Boolean);
    return '<div class="q109gr'+(g.got?' y':'')+'"><button class="q109ck'+(g.got?' y':'')+'" data-zact="q109ggot:'+c.id+':'+g.id+'" aria-label="'+(g.got?'Mark not bought':'Mark bought')+'">'+(g.got?'✓':'')+'</button>'
@@ -28727,11 +28742,11 @@ function q109Gifts(c){
     +'<button class="q109ib" data-zact="q109gedit:'+c.id+':'+g.id+'" aria-label="Links, price and notes for '+esc(g.title)+'">'+zI(ZIC.dots,16)+'</button></div>'};
   var body=(adding?'<div class="q109inl q109ginl"><input id="q109gi2" data-zenter="q109gin:'+c.id+':'+key+'" placeholder="Gift idea" autocomplete="off" enterkeyhint="done" aria-label="Gift idea for '+esc(p.name)+'"><button class="q109send" data-zact="q109gin:'+c.id+':'+key+'" aria-label="Add this gift idea">'+zI(ZIC.plus,18)+'</button></div>':'')
    +(open.length?open.map(row).join(''):(adding?'':'<p class="q109empty">'+(got.length?'All bought. Nice.':'No ideas yet. Tap + to add one.')+'</p>'))+got.map(row).join('');
-  return '<section class="q109card q109gc" style="--gk:hsl('+hue+' 30% 55%);--gk2:hsl('+hue+' 26% 78%)"><div class="q109ch" style="background:'+tint+'"><span class="q109sq" style="background:#fff;color:'+ink+'">'+esc(q109Abbr(p.name))+'</span><b class="q109cn">'+esc(p.name)+'</b>'
+  return '<section class="q109card q109gc" style="--gk:hsl('+hue+' 30% 55%);--gk2:hsl('+hue+' 26% 78%);--gink:'+ink+'"><div class="q109ch" style="background:'+tint+'"><span class="q109sq" style="background:#fff;color:'+ink+'">'+esc(q109Abbr(p.name))+'</span><b class="q109cn">'+esc(p.name)+'</b>'
    +(got.length?'<span class="q109pill" style="color:'+ink+'">'+got.length+' bought</span>':'')+'<span class="q109pill q109cnt" style="color:'+ink+'">'+open.length+'</span>'
-   +'<button class="q109ib" style="color:'+ink+'" data-zact="q109gopen:'+key+'" aria-label="Add a gift idea for '+esc(p.name)+'">'+zI(ZIC.plus,16)+'</button>'
+   +'<button class="q109ib" style="color:'+ink+'" data-zact="q109gnew:'+c.id+':'+(k==='anyone'&&!p.p?'':key)+'" aria-label="Add a gift idea for '+esc(p.name)+'">'+zI(ZIC.plus,16)+'</button>'
    +(k==='anyone'&&!p.p?'':'<button class="q109ib" style="color:'+ink+'" data-zact="q109pedit:'+c.id+':'+key+'" aria-label="Rename or remove '+esc(p.name)+'">'+zI(ZIC.dots,16)+'</button>')+'</div>'
-   +'<div class="q109cb">'+body+'</div>'+(got.length?'<div class="q109gft"><span>Spent on '+(k==='anyone'?'these':esc(p.name))+'</span><b>'+money(q109Spent(got).t)+'</b></div>':'')+'</section>'}).join('');
+   +'<div class="q109cb">'+body+'</div>'+(got.length?'<div class="q109gft" style="background:hsl('+hue+' 34% 96.5%);color:'+ink+'"><span>Spent on '+(k==='anyone'?'these':esc(p.name))+'</span><b>'+money(q109Spent(got).t)+'</b></div>':'')+'</section>'}).join('');
  var sp=q109Spent(G),tot='<section class="q109tot"><div><span class="q109eye">Total spent</span><b>'+money(sp.t)+'</b></div><p>'+(bought?bought+' gift'+(bought===1?'':'s')+' bought'+(sp.none?'<br>'+sp.none+' with no price yet':''):'Tick a gift when you buy it and it adds up here')+'</p></section>';
  return add+'<div class="q109bar"><span>'+G.length+' idea'+(G.length===1?'':'s')+' · '+bought+' bought</span>'+pbtn+'</div>'+pbox+(G.length?tot:'')+'<div class="q109grid">'+cards+'</div>';
 }
@@ -28761,16 +28776,25 @@ document.addEventListener('focusout',function(e){var t=e.target;if(!t||t.id!=='q
 /* v306: tapping a gift add button keeps the typing box focused, so the phone keyboard stays open */
 document.addEventListener('mousedown',function(e){var b=e.target&&e.target.closest&&e.target.closest('.q109send,.q109gadd .q109addb,.q109pbox .q109addb');if(b)e.preventDefault()});
 /* rename or remove a person (their ideas follow the new name; removing asks first) */
+/* v317: each person can have their own colour (a hue kept on their person item); no pick = the old automatic colour */
+var Q109HUES=[['Pink',335],['Rose',355],['Peach',22],['Yellow',45],['Sage',100],['Green',140],['Teal',180],['Blue',210],['Purple',255],['Lilac',290]];
+function q109HueOf(p,name){return p&&p.hue!=null&&p.hue!==''&&!isNaN(+p.hue)?+p.hue:zWishHue(name)}
+function q109PersonOf(c,name){var lo=String(name||'').trim().toLowerCase();return q109GPeople(c).filter(function(p){return String(p.name).trim().toLowerCase()===lo})[0]||null}
 ZACT.q109pedit=function(cid,key){zOpen('q109person',{cid:cid,name:q109Key(key)})};
 ZM.q109person={html:function(m){
  var c=classById(m.cid);if(!c)return null;var n=q109GiftsOf(c).filter(function(g){return String(g.who||'').trim().toLowerCase()===m.name.toLowerCase()}).length;
  return '<h3>'+esc(m.name)+'</h3><div class="field"><label for="q109pn">Name</label><input id="q109pn" value="'+esc(m.name)+'" autocomplete="off"></div>'
+  +'<div class="field"><label>Colour</label><div class="q109sws" role="radiogroup" aria-label="Colour">'+(function(){var pp=q109PersonOf(c,m.name),cur=pp&&pp.hue!=null&&pp.hue!==''?String(pp.hue):'';
+    return '<label class="q109sw auto" title="Automatic"><input type="radio" name="q109pc" value=""'+(cur===''?' checked':'')+'><i style="background:hsl('+zWishHue(m.name)+' 32% 86%)"></i><span>Auto</span></label>'
+     +Q109HUES.map(function(h){return '<label class="q109sw" title="'+h[0]+'"><input type="radio" name="q109pc" value="'+h[1]+'"'+(cur===String(h[1])?' checked':'')+'><i style="background:hsl('+h[1]+' 40% 72%)"></i><span>'+h[0]+'</span></label>'}).join('')})()+'</div></div>'
   +'<p class="hint" style="margin:2px 0 0">'+(n?n+' gift idea'+(n===1?'':'s')+' for '+esc(m.name)+'.':'No gift ideas yet.')+'</p>';
 },save:function(m){
  var c=classById(m.cid);if(!c)return;var nn=zv('q109pn'),lo=m.name.toLowerCase();if(!nn)return;
  q109GPeople(c).forEach(function(p){if(String(p.name).trim().toLowerCase()===lo&&p.name!==nn){p.name=nn;touch(p)}});
  if(!q109GPeople(c).some(function(p){return p.name.toLowerCase()===nn.toLowerCase()}))c.items.push(touch({id:uid(),t:'giftp',name:nn}));
  q109GiftsOf(c).forEach(function(g){if(String(g.who||'').trim().toLowerCase()===lo&&g.who!==nn){g.who=nn;touch(g)}});
+ var pc=document.querySelector('input[name=q109pc]:checked'),pp=q109PersonOf(c,nn);
+ if(pc&&pp){var hv=pc.value===''?null:+pc.value;if((pp.hue==null?null:+pp.hue)!==hv){if(hv==null)delete pp.hue;else pp.hue=hv;touch(pp)}}
  save();view.modal=null;render();
 },del:function(m){return 'q109pdel:'+m.cid+':'+encodeURIComponent(m.name).replace(/%/g,'~')}};
 ZACT.q109pdel=function(cid,key){
@@ -29230,6 +29254,12 @@ function q113Wid(w){return String(w.id).replace(/:/g,'~')}
 ZACT.q113cur=function(wid,cid){q112St(wid).cur=cid;render()};
 ZACT.q113mcur=function(cid){if(view.modal){view.modal.a=cid;q112St(view.modal.b||'').cur=cid}render()};
 function q113Plus(act,label,cls){return '<button type="button" class="q113plus'+(cls?' '+cls:'')+'" data-zact="'+act+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+q112Svg('p',13,2.4)+'</button>'}
+/* v317: the Shopping widget's + opens the full list (the same one as "3 to get"), ready to type */
+/* the floating list picker stays inside the window: it only gets as tall as the room below it, then scrolls */
+(function(){var _ms=ZACT.q112mset;ZACT.q112mset=function(k,v){_ms.apply(this,arguments);if(k!=='sMenu')return;
+ var m=document.querySelector('.q113sddw .q113smenu'),md=m&&m.closest('.modal');if(!m||!md)return;
+ var room=md.getBoundingClientRect().bottom-m.getBoundingClientRect().top-12;m.style.maxHeight=Math.max(150,Math.min(260,room))+'px'}})();
+ZACT.q113sopen=function(cid,wid){q112Sheet('shop',{a:cid,b:wid});setTimeout(function(){var n=document.getElementById('q113sadd');if(n)n.focus()},60)};
 ZACT.q113add=function(wid){var st=q112St(wid);st.adding=true;render();setTimeout(function(){var n=document.getElementById('q113in-'+wid);if(n)n.focus()},30)};
 /* the inline add on a dark card */
 function q113DarkAdd(wid,key,ph){return '<label class="q113dadd">'+q112Svg('p',14,2.4)+'<input id="q113in-'+wid+'" data-q112in="'+key+'" data-q112w="'+wid+'" placeholder="'+esc(ph)+'" autocomplete="off"></label>'}
@@ -29323,7 +29353,7 @@ function q113Shop(w,sz){
  var seq=q113ShopSeq(c,tab,S2?open:open.concat(done),byStore),dw=q113DoneWord(tab);
  var h='<div class="q113sh"><button type="button" class="q113dd" data-zact="q113pop:shop:'+wid+'" aria-haspopup="menu" title="Change list"><b>'+esc(tb.name)+'</b>'+q112Svg('dn',12,2.6)+'</button><span class="q112sp"></span>'
   +(!S2&&gro?'<button type="button" class="q113vw'+(byStore?' on':'')+'" data-zact="q113sview:'+c.id+'" aria-pressed="'+byStore+'" aria-label="'+(byStore?'Show all items':'Group by store')+'" title="'+(byStore?'Show all items':'Group by store')+'">'+zI(ZIC.store,14)+'</button>':'')
-  +'<button type="button" class="q113wp" data-zact="q113add:'+wid+'" aria-label="Add an item" title="Add an item">'+q112Svg('p',14,2.4)+'</button></div>';
+  +'<button type="button" class="q113wp" data-zact="q113sopen:'+c.id+':'+wid+'" aria-label="Add an item" title="Add an item">'+q112Svg('p',14,2.4)+'</button></div>';
  if(L)h+='<div class="q113prog d"><span>'+done.length+' of '+items.length+' '+dw+'</span><i><b style="width:'+(items.length?Math.round(done.length/items.length*100):0)+'%"></b></i></div>';
  if(st.adding)h+='<label class="q113wadd"><input id="q113in-'+wid+'" data-q112in="shop~'+c.id+'~'+tab+'" data-q112w="'+wid+'" placeholder="Add to '+esc(tb.name)+'" autocomplete="off"></label>';
  h+='<div class="q113sg q112fit'+(M?' q113two':'')+(L?' l':'')+'">'+seq.map(function(e){if(e.head)return '<span class="q113hd">'+esc(e.head)+'</span>';var i=e.item,meta=L?(gro&&!byStore?q113StoreName(c,i.sec):tab==='wish'?(i.price?q113Money(i.price):''):''):'';
@@ -29354,8 +29384,8 @@ Q113ADD.shop=function(a,v){var c=classById(a[1]),tab=a[2];if(!c)return;
  else{c.tasks=c.tasks||[];var x={id:uid(),title:v,due:'',done:false};if(tab!=='gro')x.list=tab;c.tasks.unshift(touch(x))}save()};
 Q112SHEET.shop=function(m){var c=classById(m.a)||q113ShopPage();if(!c)return null;var st=q112St(m.b||''),tab=m.tab||q113ShopTab(c,st).id,T=q113ShopTabs(c),tb=T.filter(function(t){return t.id===tab})[0]||T[0];tab=tb.id;
  var gro=tab==='gro',byStore=gro&&q58Get('hub:q113sv:'+c.id,'all')==='store',items=q113ShopItems(c,tab),seq=q113ShopSeq(c,tab,items.filter(function(i){return !i.done}).concat(items.filter(function(i){return i.done})),byStore);
- return '<button type="button" class="q113sdd" data-zact="q112mset:sMenu:'+(m.sMenu?0:1)+'"><b>'+esc(tb.name)+'</b>'+q112Svg(m.sMenu?'up':'dn',13,2.4)+'</button>'
-  +(m.sMenu?'<div class="q113smenu">'+T.map(function(t){return q113PopRow('q113stab:'+(m.b||'')+':'+t.id,t.name,q113ShopItems(c,t.id).filter(function(i){return !i.done}).length,t.id===tab)}).join('')+'</div>':'')
+ return '<div class="q113sddw"><button type="button" class="q113sdd" data-zact="q112mset:sMenu:'+(m.sMenu?0:1)+'"><b>'+esc(tb.name)+'</b>'+q112Svg(m.sMenu?'up':'dn',13,2.4)+'</button>'
+  +(m.sMenu?'<div class="q113smenu">'+T.map(function(t){return q113PopRow('q113stab:'+(m.b||'')+':'+t.id,t.name,q113ShopItems(c,t.id).filter(function(i){return !i.done}).length,t.id===tab)}).join('')+'</div>':'')+'</div>'
   +(gro?'<div class="q113seg">'+[['all','All'],['store','By store']].map(function(v){var on=(byStore?'store':'all')===v[0];return '<button type="button" class="'+(on?'on':'')+'" data-zact="q113sview:'+c.id+':'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div>':'')
   +q112Field('q113sadd','shop~'+c.id+'~'+tab,'Add to '+tb.name)
   +'<div class="q112slist">'+seq.map(function(e){if(e.head)return '<span class="q113shd">'+esc(e.head)+'</span>';var i=e.item,tag=gro?(q113StoreName(c,i.sec)||'Any store'):tab==='gift'?(i.who||'For…'):'';
@@ -29372,7 +29402,7 @@ function q113BdOf(name,sp){var lo=String(name||'').trim().toLowerCase();if(!lo)r
 function q113Pill(n){return n===0?'Today':n===1?'Tomorrow':n+'d'}
 function q113GiftPeople(c){var G=q109GiftsOf(c),names=[];G.forEach(function(g){var w=String(g.who||'').trim()||'No one yet';if(names.indexOf(w)<0)names.push(w)});
  return names.map(function(who,k){var its=G.filter(function(g){return (String(g.who||'').trim()||'No one yet')===who}),open=its.filter(function(g){return !g.got}),b=who==='No one yet'?null:q113BdOf(who),days=b?daysBetween(today(),parseISO(b.next)):999;
-  return {who:who,its:its,open:open,days:days,b:b,c:(b&&q24BdCol(b))||Q24BD[k%Q24BD.length],ini:who.charAt(0).toUpperCase()}})
+  return {who:who,its:its,open:open,days:days,b:b,c:(function(pp){return pp&&pp.hue!=null&&pp.hue!==''?'hsl('+pp.hue+' 30% 62%)':''})(who==='No one yet'?null:q109PersonOf(c,who))||(b&&q24BdCol(b))||Q24BD[k%Q24BD.length],ini:who.charAt(0).toUpperCase()}})
   .sort(function(a,b){return (b.open.length>0)-(a.open.length>0)||a.days-b.days})}
 function q113Gifts(w,sz){
  var d=q112Dim(),wid=q113Wid(w),st=q112St(wid),c=q113ShopPage(),S2=sz==='small';
