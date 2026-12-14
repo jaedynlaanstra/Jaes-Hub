@@ -6713,6 +6713,9 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 .q109gc .q109sq{width:26px;height:26px;border-radius:8px;font-size:11px}
 .q109gr{display:flex;align-items:flex-start;gap:10px;padding:9px 10px 9px 14px}
 .q109gr .q109ck{border-radius:50%}
+/* v315: a gift's tick circle uses that person's colour (the same colour as their card), not green */
+.q109gc .q109gr .q109ck{border-color:var(--gk2,#cfcac0)}
+.q109gc .q109gr .q109ck.y{background:var(--gk,#8fae94);border-color:var(--gk,#8fae94)}
 .q109gr.y .q109tt{text-decoration:line-through;color:#a19d93}
 .q109gr .q109ib{color:#8a857a;margin-top:-3px}
 .q109gr .q109ib:hover{background:#f6f4ef}
@@ -7613,7 +7616,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v314';
+var BUILD='v315';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -28724,7 +28727,7 @@ function q109Gifts(c){
     +'<button class="q109ib" data-zact="q109gedit:'+c.id+':'+g.id+'" aria-label="Links, price and notes for '+esc(g.title)+'">'+zI(ZIC.dots,16)+'</button></div>'};
   var body=(adding?'<div class="q109inl q109ginl"><input id="q109gi2" data-zenter="q109gin:'+c.id+':'+key+'" placeholder="Gift idea" autocomplete="off" enterkeyhint="done" aria-label="Gift idea for '+esc(p.name)+'"><button class="q109send" data-zact="q109gin:'+c.id+':'+key+'" aria-label="Add this gift idea">'+zI(ZIC.plus,18)+'</button></div>':'')
    +(open.length?open.map(row).join(''):(adding?'':'<p class="q109empty">'+(got.length?'All bought. Nice.':'No ideas yet. Tap + to add one.')+'</p>'))+got.map(row).join('');
-  return '<section class="q109card q109gc"><div class="q109ch" style="background:'+tint+'"><span class="q109sq" style="background:#fff;color:'+ink+'">'+esc(q109Abbr(p.name))+'</span><b class="q109cn">'+esc(p.name)+'</b>'
+  return '<section class="q109card q109gc" style="--gk:hsl('+hue+' 30% 55%);--gk2:hsl('+hue+' 26% 78%)"><div class="q109ch" style="background:'+tint+'"><span class="q109sq" style="background:#fff;color:'+ink+'">'+esc(q109Abbr(p.name))+'</span><b class="q109cn">'+esc(p.name)+'</b>'
    +(got.length?'<span class="q109pill" style="color:'+ink+'">'+got.length+' bought</span>':'')+'<span class="q109pill q109cnt" style="color:'+ink+'">'+open.length+'</span>'
    +'<button class="q109ib" style="color:'+ink+'" data-zact="q109gopen:'+key+'" aria-label="Add a gift idea for '+esc(p.name)+'">'+zI(ZIC.plus,16)+'</button>'
    +(k==='anyone'&&!p.p?'':'<button class="q109ib" style="color:'+ink+'" data-zact="q109pedit:'+c.id+':'+key+'" aria-label="Rename or remove '+esc(p.name)+'">'+zI(ZIC.dots,16)+'</button>')+'</div>'
