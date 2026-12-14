@@ -7616,7 +7616,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v315';
+var BUILD='v316';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -29396,7 +29396,7 @@ Q112SHEET.gifts=function(m){var c=q113ShopPage();if(!c)return null;var P=q113Gif
   return '<div class="q112shead">'+q112Btn('q112sh:gifts','l','Back to everyone','lg')+(pp?'<span class="q113av" style="background:'+pp.c+'">'+esc(pp.ini)+'</span>':'')+'<span><h3 class="q112h">'+esc(who)+'</h3>'
     +(pp?'<p class="q112sub">'+(pp.its.length-pp.open.length)+' of '+pp.its.length+' bought · '+money(q109Spent(pp.its).t)+' spent'+(pp.b?' · birthday '+(pp.days===0?'today':pp.days===1?'tomorrow':'in '+pp.days+' days'):'')+'</p>':'')+'</span></div>'
    +q112Field('q113gadd','gift~'+q113Enc(who),'Add a gift for '+who+', then Enter')
-   +'<div class="q112slist">'+its.map(row).join('')+(!its.length?'<p class="q112none">No gift ideas for '+esc(who)+' yet.</p>':'')+'</div>'}
+   +'<div class="q112slist"'+(pp?' style="--acc:'+pp.c+'"':'')+'>'+its.map(row).join('')+(!its.length?'<p class="q112none">No gift ideas for '+esc(who)+' yet.</p>':'')+'</div>'}
  var all=q109GiftsOf(c),got=all.filter(function(g){return g.got}).length;
  return '<div class="q112shead"><span><h3 class="q112h">Gift ideas</h3><p class="q112sub">'+P.length+' '+(P.length===1?'person':'people')+' · '+got+' of '+all.length+' bought · '+money(q109Spent(all).t)+' spent</p></span>'
    +'<button type="button" class="q113addp" data-zact="q109gnew:'+c.id+':" title="Add a gift idea">Add</button></div>'
