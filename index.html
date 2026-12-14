@@ -6717,6 +6717,20 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 .q109gr .q109ib{color:#8a857a;margin-top:-3px}
 .q109gr .q109ib:hover{background:#f6f4ef}
 .q109gnote{font-size:12px;color:#8a857a}
+.q109tot{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#EDF2EC;border-radius:18px;padding:14px 18px;margin-bottom:16px;color:#3f5243}
+.q109tot>div{display:flex;flex-direction:column;gap:2px}
+.q109tot .q109eye{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:#5f7563}
+.q109tot b{font-size:26px;line-height:1.15;font-weight:500;font-variant-numeric:tabular-nums}
+.q109tot p{margin:0;font-size:13px;line-height:1.45;text-align:right;color:#5f7563}
+.q109grid .q109gpb{background:none;border:0;padding:0 2px;font-size:14px;line-height:24px;color:#2f2d29;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.q109grid .q109gpb.add{font-size:12.5px;color:#6f6a5e;border:1px dashed #cfcac0;border-radius:999px;padding:0 9px;line-height:22px}
+.q109gpw{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;border:1px solid #cfcac0;border-radius:9px;background:#faf9f6;padding:0 8px;height:30px;margin:-3px 0}
+.q109gpw i{font-style:normal;font-size:13px;color:#8a857a}
+.q109gpw input{width:62px;height:28px;min-height:0;border:0;background:none;outline:none;box-shadow:none;padding:0;font:inherit;font-size:14px;text-align:right}
+.q109gft{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid #eeebe4;padding:10px 46px 11px 14px;font-size:13px;color:#6f6a5e}
+.q109gft span{min-width:0;overflow-wrap:anywhere}
+.q109gft b{font-size:14px;font-weight:500;color:#2f2d29;font-variant-numeric:tabular-nums;padding-right:2px}
+@media (pointer:coarse),(max-width:760px){.q109gpw input{font-size:16px;width:70px}}
 .q109gls{display:flex;flex-direction:column;gap:6px}
 .q109glr{display:flex;gap:6px;align-items:center}
 .q109glr input{flex:1;min-width:0}
@@ -7037,14 +7051,17 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 .q113gn small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#8A857B;white-space:nowrap;overflow:hidden}
 .q113gd{display:flex;gap:3px}.q113gd i{width:6px;height:6px;border-radius:50%;background:#E6E2DA}.q113gd i.on{background:var(--acc)}
 .q113bp{flex:none;font-size:12px;font-weight:500;padding:3px 8px;border-radius:99px;background:var(--accSoft);color:var(--accInk);white-space:nowrap}.q113gl.s .q113bp{font-size:11px}
-.q113chev{flex:none;color:#8A857B;display:grid;place-items:center}.q113chev.on{transform:rotate(180deg)}
-.q113gi{display:flex;align-items:center;gap:10px;height:28px;padding-left:38px;min-width:0;flex:none}.q113gl.s .q113gi{height:26px;padding-left:6px}
-.q113gi>span{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.q113gi small{flex:none;font-size:12px;color:#8A857B;font-variant-numeric:tabular-nums}
+.q113chev{flex:none;color:#8A857B;display:grid;place-items:center}
+.q113gps{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+.q113gp{font:inherit;color:inherit;display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;border:1px solid #EFEBE4;border-radius:16px;background:#FBFAF8;text-align:left;cursor:pointer;transition:background .15s}
+.q113gp:hover{background:#F4F1EC}
+.q113gpn{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.q113gpn b{font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.q113gpn small{font-size:12px;color:#6B675F;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35}
+.q112m .q112shead>.q113av{flex:none;align-self:center}
 .q112 .q112ck.sm{width:16px;height:16px;border-color:#BDB6A9}
 .q112 .q113emp{align-self:flex-start;font-size:13px;white-space:normal;text-align:left;line-height:1.35}
 .q112m .q113gt{font:inherit;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;color:inherit}.q113gt small{font-size:12px;color:#8A857B;overflow-wrap:anywhere}
-.q112m .q113gsh{font:inherit;display:flex;align-items:center;gap:8px;padding:12px 0 4px;width:100%;background:none;border:0;min-height:0;cursor:pointer;text-align:left}
-.q113gsh>span:not(.q113av){flex:1;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6B675F}.q113gsh small{font-size:12px;color:#8A857B}
 .q112s-small .q113sh{gap:4px}.q112 .q112s-small .q113dd,.q112s-small .q113dd{gap:4px;padding:0}.q112s-small .q113dd b{font-size:14px}
 /* Applications */
 .q113ag{display:grid;column-gap:8px;justify-items:center;flex:1;min-height:0}
@@ -7596,7 +7613,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v312';
+var BUILD='v314';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -28674,6 +28691,9 @@ function q109People(c){var o={},L=[];var add=function(n){n=String(n||'').trim();
  q109GPeople(c).forEach(function(p){add(p.name)});q109GiftsOf(c).forEach(function(g){add(g.who)});return L}
 function q109Host(u){try{return new URL(/^https?:/i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'')}catch(e){return String(u||'').slice(0,24)}}
 function q109Url(u){u=String(u||'').trim();return !u?'':/^https?:\/\//i.test(u)?u:'https://'+u}
+/* v314: money spent = the prices of the gifts ticked as bought (always worked out, never stored) */
+function q109Spent(L){var t=0,none=0;L.forEach(function(g){if(!g.got)return;var p=+g.price||0;if(p>0)t+=Math.round(p*100);else none++});return {t:t/100,none:none}}
+function q109Price(v){v=String(v||'').replace(/[^0-9.,]/g,'');v=/^\d*,\d{1,2}$/.test(v)?v.replace(',','.'):v.replace(/,/g,'');return Math.round((parseFloat(v)||0)*100)/100}
 function q109Gifts(c){
  var G=q109GiftsOf(c),P=q109GPeople(c),V=q109V();
  var last=q109Get('hub:q109who:'+c.id,''),ppl=q109People(c);
@@ -28696,8 +28716,11 @@ function q109Gifts(c){
   var tint='hsl('+hue+' 32% 93%)',ink='hsl('+hue+' 24% 38%)',key=encodeURIComponent(p.name).replace(/%/g,'~'),adding=V.gadd===k;
   var row=function(g){var links=(g.links||[]).filter(Boolean);
    return '<div class="q109gr'+(g.got?' y':'')+'"><button class="q109ck'+(g.got?' y':'')+'" data-zact="q109ggot:'+c.id+':'+g.id+'" aria-label="'+(g.got?'Mark not bought':'Mark bought')+'">'+(g.got?'✓':'')+'</button>'
-    +'<div class="q109rt"><button class="q109tt" data-zact="q109gedit:'+c.id+':'+g.id+'">'+esc(g.title)+(g.price?' <em>'+money(g.price)+'</em>':'')+'</button>'
+    +'<div class="q109rt"><button class="q109tt" data-zact="q109gedit:'+c.id+':'+g.id+'">'+esc(g.title)+'</button>'
     +(links.length||g.note?'<div class="q109meta">'+links.map(function(u){return '<a class="q109lk" href="'+esc(q109Url(u))+'" target="_blank" rel="noopener">'+linkIcon(q109Url(u),q109Host(u))+'<span>'+esc(q109Host(u))+'</span></a>'}).join('')+(g.note?'<span class="q109gnote">'+esc(g.note)+'</span>':'')+'</div>':'')+'</div>'
+    +(V.gpr===g.id?'<span class="q109gpw"><i>$</i><input id="q109gpi" data-gid="'+g.id+'" data-cid="'+c.id+'" data-zenter="q109gpok:'+c.id+':'+g.id+'" value="'+(g.price||'')+'" placeholder="Paid" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="How much you paid for '+esc(g.title)+'"></span>'
+     :g.price?'<button class="q109gpb" data-zact="q109gpr:'+g.id+'" title="Change the price" aria-label="Price '+money(g.price)+', change it">'+money(g.price)+'</button>'
+     :g.got?'<button class="q109gpb add" data-zact="q109gpr:'+g.id+'" aria-label="Add what you paid for '+esc(g.title)+'">+ Price</button>':'')
     +'<button class="q109ib" data-zact="q109gedit:'+c.id+':'+g.id+'" aria-label="Links, price and notes for '+esc(g.title)+'">'+zI(ZIC.dots,16)+'</button></div>'};
   var body=(adding?'<div class="q109inl q109ginl"><input id="q109gi2" data-zenter="q109gin:'+c.id+':'+key+'" placeholder="Gift idea" autocomplete="off" enterkeyhint="done" aria-label="Gift idea for '+esc(p.name)+'"><button class="q109send" data-zact="q109gin:'+c.id+':'+key+'" aria-label="Add this gift idea">'+zI(ZIC.plus,18)+'</button></div>':'')
    +(open.length?open.map(row).join(''):(adding?'':'<p class="q109empty">'+(got.length?'All bought. Nice.':'No ideas yet. Tap + to add one.')+'</p>'))+got.map(row).join('');
@@ -28705,8 +28728,9 @@ function q109Gifts(c){
    +(got.length?'<span class="q109pill" style="color:'+ink+'">'+got.length+' bought</span>':'')+'<span class="q109pill q109cnt" style="color:'+ink+'">'+open.length+'</span>'
    +'<button class="q109ib" style="color:'+ink+'" data-zact="q109gopen:'+key+'" aria-label="Add a gift idea for '+esc(p.name)+'">'+zI(ZIC.plus,16)+'</button>'
    +(k==='anyone'&&!p.p?'':'<button class="q109ib" style="color:'+ink+'" data-zact="q109pedit:'+c.id+':'+key+'" aria-label="Rename or remove '+esc(p.name)+'">'+zI(ZIC.dots,16)+'</button>')+'</div>'
-   +'<div class="q109cb">'+body+'</div></section>'}).join('');
- return add+'<div class="q109bar"><span>'+G.length+' idea'+(G.length===1?'':'s')+' · '+bought+' bought</span>'+pbtn+'</div>'+pbox+'<div class="q109grid">'+cards+'</div>';
+   +'<div class="q109cb">'+body+'</div>'+(got.length?'<div class="q109gft"><span>Spent on '+(k==='anyone'?'these':esc(p.name))+'</span><b>'+money(q109Spent(got).t)+'</b></div>':'')+'</section>'}).join('');
+ var sp=q109Spent(G),tot='<section class="q109tot"><div><span class="q109eye">Total spent</span><b>'+money(sp.t)+'</b></div><p>'+(bought?bought+' gift'+(bought===1?'':'s')+' bought'+(sp.none?'<br>'+sp.none+' with no price yet':''):'Tick a gift when you buy it and it adds up here')+'</p></section>';
+ return add+'<div class="q109bar"><span>'+G.length+' idea'+(G.length===1?'':'s')+' · '+bought+' bought</span>'+pbtn+'</div>'+pbox+(G.length?tot:'')+'<div class="q109grid">'+cards+'</div>';
 }
 ZACT.q109gadd=function(cid){
  var c=classById(cid);if(!c)return;var i=document.getElementById('q109gi'),t=i&&i.value.trim();if(!t){if(i)i.focus();return}
@@ -28753,7 +28777,16 @@ ZACT.q109pdel=function(cid,key){
  c.items=c.items.filter(function(x){return !((x.t==='giftp'&&String(x.name).trim().toLowerCase()===lo)||(x.t==='gift'&&String(x.who||'').trim().toLowerCase()===lo))});
  save();view.modal=null;render();
 };
-ZACT.q109ggot=function(cid,id){var c=classById(cid),g=c&&zItem(c,id);if(!g)return;g.got=!g.got;touch(g);save();render()};
+ZACT.q109ggot=function(cid,id){var c=classById(cid),g=c&&zItem(c,id);if(!g)return;g.got=!g.got;touch(g);
+ var V=q109V(),ask=g.got&&!(+g.price>0)&&!view.modal;V.gpr=ask?g.id:(V.gpr===g.id?null:V.gpr);save();render();if(ask)q109GpFocus()};
+/* v314: the price box on a gift row. Enter or tapping away saves it, Esc closes it, blank is fine */
+function q109GpFocus(){var f=function(){var i=document.getElementById('q109gpi');if(i&&document.activeElement!==i){i.focus();i.select()}};f();setTimeout(f,30)}
+function q109GpPut(cid,id,v,clr){var c=classById(cid),g=c&&zItem(c,id),n=q109Price(v);if(!g||!clr&&!String(v).trim()||n===(+g.price||0))return;g.price=n;touch(g);save()}
+ZACT.q109gpr=function(id){q109V().gpr=id;render();q109GpFocus()};
+ZACT.q109gpok=function(cid,id){var i=document.getElementById('q109gpi');if(i)q109GpPut(cid,id,i.value,1);q109V().gpr=null;render()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&e.target&&e.target.id==='q109gpi'){e.target.value='';q109V().gpr=null;render()}});
+document.addEventListener('focusout',function(e){var t=e.target;if(!t||t.id!=='q109gpi')return;var cid=t.dataset.cid,id=t.dataset.gid,v=t.value;
+ setTimeout(function(){var a=document.activeElement;if(a&&a.id==='q109gpi'&&a.dataset.gid===id)return;q109GpPut(cid,id,v);var V=q109V();if(V.gpr===id)V.gpr=null;render()},150)});
 ZACT.q109gedit=function(cid,id){zOpen('q109gift',{cid:cid,id:id})};
 ZACT.q109gnew=function(cid,who){zOpen('q109gift',{cid:cid,who:decodeURIComponent(String(who||'').replace(/~/g,'%'))})};
 function q109GDraft(m){
@@ -28938,7 +28971,7 @@ function q112Field(id,key,ph,wid,cls){return '<label class="q112add'+(cls?' '+cl
 ZM.q112={cls:'q112m',closeLabel:'Done',html:function(m){var f=Q112SHEET[m.sub];return f?f(m):null}};
 var Q112SHEET={};
 function q112Sheet(sub,o){zOpen('q112',Object.assign({sub:sub},o||{}))}
-ZACT.q112sh=function(sub,arg,arg2){var o={};if(arg)o.a=arg;if(arg2)o.b=arg2;q112Sheet(sub,o)};
+ZACT.q112sh=function(sub,arg,arg2){var o={};if(arg&&typeof arg==='string')o.a=arg;if(arg2&&typeof arg2==='string')o.b=arg2;q112Sheet(sub,o)}; // the click passes the button and event after the real args; ignore those
 ZACT.q112set=function(wid,k,v){var st=q112St(wid);st[k]=v===''?null:isNaN(+v)||/^\d{4}-/.test(v)?v:+v;
  if(k==='off')st.day=null;render()};
 ZACT.q112mset=function(k,v){if(!view.modal)return;view.modal[k]=isNaN(+v)||/^\d{4}-/.test(v)?v:+v;render()};
@@ -29342,27 +29375,33 @@ function q113Gifts(w,sz){
  var d=q112Dim(),wid=q113Wid(w),st=q112St(wid),c=q113ShopPage(),S2=sz==='small';
  var head=function(extra){return '<div class="q112row h"><span class="q112lab acc">Gifts</span>'+(extra||'')+'</div>'};
  if(!c)return q112Card(w,sz,head()+'<p class="q112soft">Gift ideas live on your Shopping page.</p><span class="q112sp"></span><button type="button" class="q113abtn" data-zact="mkpage:groceries">Make one</button>','','padding:'+d.pad+'px');
- var P=q113GiftPeople(c),all=q109GiftsOf(c),ex=st.ex||{};
- var h=head((!S2?'<button type="button" class="q112link" data-zact="q112sh:gifts">All '+all.length+' ›</button>':'')+'<button type="button" class="q112ib soft" data-zact="q109gnew:'+c.id+':" aria-label="Add a gift idea" title="Add a gift idea">'+q112Svg('p',11,2.8)+'</button>');
- h+='<div class="q113gl q112fit'+(S2?' s':d.big?' b':'')+'">'+P.map(function(p,i){var on=!!ex[p.who];
-  return '<button type="button" class="q113gh q112fr'+(i?' ln':'')+'" data-zact="q113gex:'+wid+':'+q113Enc(p.who)+'" aria-expanded="'+on+'"><span class="q113av" style="background:'+p.c+'">'+esc(p.ini)+'</span>'
+ var P=q113GiftPeople(c),all=q109GiftsOf(c);
+ var h=head((!S2?'<button type="button" class="q112link" data-zact="q112sh:gifts" title="See everyone">All '+all.length+' ›</button>':'')+'<button type="button" class="q112ib soft" data-zact="q109gnew:'+c.id+':" aria-label="Add a gift idea" title="Add a gift idea">'+q112Svg('p',11,2.8)+'</button>');
+ h+='<div class="q113gl q112fit'+(S2?' s':d.big?' b':'')+'">'+P.map(function(p,i){
+  return '<button type="button" class="q113gh q112fr'+(i?' ln':'')+'" data-zact="q112sh:gifts:'+q113Enc(p.who)+'" title="Open '+esc(p.who)+'’s list"><span class="q113av" style="background:'+p.c+'">'+esc(p.ini)+'</span>'
    +'<span class="q113gn"><span>'+esc(p.who)+'</span>'+(!S2?'<small><span class="q113gd">'+p.its.map(function(g){return '<i'+(g.got?' class="on"':'')+'></i>'}).join('')+'</span>'+(p.its.length-p.open.length)+' of '+p.its.length+' bought</small>':'')+'</span>'
-   +(p.b?'<span class="q113bp">'+q113Pill(p.days)+'</span>':'')+'<span class="q113chev'+(on?' on':'')+'">'+q112Svg('dn',11,2.8)+'</span></button>'
-   +(on?p.open.map(function(g){return '<div class="q113gi q112fr"><button type="button" class="q112ck sm" data-zact="q109ggot:'+c.id+':'+g.id+'" aria-label="Mark bought">'+q112Svg('ck',9,3.6)+'</button><span>'+esc(g.title)+'</span>'+(!S2&&g.price?'<small>'+q113Money(g.price)+'</small>':'')+'</div>'}).join(''):'')}).join('')
+   +(p.b?'<span class="q113bp">'+q113Pill(p.days)+'</span>':'')+'<span class="q113chev">'+q112Svg('r',11,2.8)+'</span></button>'}).join('')
   +(!P.length?'<button type="button" class="q112soft q113emp" data-zact="q109gnew:'+c.id+':">No gift ideas yet. Add one ›</button>':'')+'</div>';
  return q112Card(w,sz,h,'','padding:'+d.pad+'px');
 }
-ZACT.q113gex=function(wid,key){var st=q112St(wid),k=q109Key(key);st.ex=st.ex||{};st.ex[k]=!st.ex[k];render()};
-Q113ADD.gift=function(a,v){var c=q113ShopPage();if(!c)return;var who=q109Key(a[1]||'');if(who==='No one yet')who='';c.items=c.items||[];c.items.unshift(touch({id:uid(),t:'gift',title:v,who:who,links:[],got:false}));save()};
-Q112SHEET.gifts=function(m){var c=q113ShopPage();if(!c)return null;var P=q113GiftPeople(c),who=m.a?q109Key(m.a):'',one=who?P.filter(function(p){return p.who===who}):P,pp=one[0];
+Q113ADD.gift=function(a,v){var c=q113ShopPage();if(!c)return;var who=q109Key(a.slice(1).join('~'));if(who==='No one yet')who='';c.items=c.items||[];c.items.unshift(touch({id:uid(),t:'gift',title:v,who:who,links:[],got:false}));save()};
+Q112SHEET.gifts=function(m){var c=q113ShopPage();if(!c)return null;var P=q113GiftPeople(c),who=m.a?q109Key(m.a):'',pp=who?P.filter(function(p){return p.who===who})[0]:null;
  var row=function(g){return '<div class="q112srow s">'+'<button type="button" class="q112ck big'+(g.got?' on':'')+'" data-zact="q109ggot:'+c.id+':'+g.id+'" aria-label="'+(g.got?'Mark not bought':'Mark bought')+'">'+q112Svg('ck',11,3.2)+'</button>'
   +'<button type="button" class="q113gt" data-zact="q109gedit:'+c.id+':'+g.id+'" title="Edit"><span class="q112st'+(g.got?' done':'')+'">'+esc(g.title)+'</span>'+(g.note?'<small>'+esc(g.note)+'</small>':'')+'</button>'
-  +(g.price?'<span class="q113tag">'+q113Money(g.price)+'</span>':'')+'<button type="button" class="q113x" data-zact="q113sdel:'+c.id+':gift:'+g.id+'" aria-label="Delete idea">'+q112Svg('x',11,2.6)+'</button></div>'};
- return '<div class="q112shead">'+(who?q112Btn('q112sh:gifts','l','Back','lg'):'')+'<span><h3 class="q112h">'+(who?'Gifts for '+esc(who):'All gift ideas')+'</h3>'
-   +(pp&&who?'<p class="q112sub">'+(pp.its.length-pp.open.length)+' of '+pp.its.length+' bought'+(pp.b?' · birthday in '+pp.days+' days':'')+'</p>':'')+'</span></div>'
-  +(who?q112Field('q113gadd','gift~'+q113Enc(who),'Add a gift idea, then Enter'):'')
-  +'<div class="q112slist">'+one.map(function(p){return (who?'':'<button type="button" class="q113gsh" data-zact="q112sh:gifts:'+q113Enc(p.who)+'"><span class="q113av s" style="background:'+p.c+'">'+esc(p.ini)+'</span><span>'+esc(p.who)+'</span>'+(p.b?'<small>'+q113Pill(p.days)+'</small>':'')+'</button>')
-   +p.open.concat(p.its.filter(function(g){return g.got})).map(row).join('')}).join('')+(!one.length?'<p class="q112none">No gift ideas yet.</p>':'')+'</div>'};
+  +(g.price?'<span class="q113tag">'+money(g.price)+'</span>':g.got?'<button type="button" class="q113tag" data-zact="q109gedit:'+c.id+':'+g.id+'">+ Price</button>':'')+'<button type="button" class="q113x" data-zact="q113sdel:'+c.id+':gift:'+g.id+'" aria-label="Delete idea">'+q112Svg('x',11,2.6)+'</button></div>'};
+ if(who){var its=pp?pp.open.concat(pp.its.filter(function(g){return g.got})):[];
+  return '<div class="q112shead">'+q112Btn('q112sh:gifts','l','Back to everyone','lg')+(pp?'<span class="q113av" style="background:'+pp.c+'">'+esc(pp.ini)+'</span>':'')+'<span><h3 class="q112h">'+esc(who)+'</h3>'
+    +(pp?'<p class="q112sub">'+(pp.its.length-pp.open.length)+' of '+pp.its.length+' bought · '+money(q109Spent(pp.its).t)+' spent'+(pp.b?' · birthday '+(pp.days===0?'today':pp.days===1?'tomorrow':'in '+pp.days+' days'):'')+'</p>':'')+'</span></div>'
+   +q112Field('q113gadd','gift~'+q113Enc(who),'Add a gift for '+who+', then Enter')
+   +'<div class="q112slist">'+its.map(row).join('')+(!its.length?'<p class="q112none">No gift ideas for '+esc(who)+' yet.</p>':'')+'</div>'}
+ var all=q109GiftsOf(c),got=all.filter(function(g){return g.got}).length;
+ return '<div class="q112shead"><span><h3 class="q112h">Gift ideas</h3><p class="q112sub">'+P.length+' '+(P.length===1?'person':'people')+' · '+got+' of '+all.length+' bought · '+money(q109Spent(all).t)+' spent</p></span>'
+   +'<button type="button" class="q113addp" data-zact="q109gnew:'+c.id+':" title="Add a gift idea">Add</button></div>'
+  +'<div class="q113gps">'+P.map(function(p){var n=p.its.length-p.open.length;
+    return '<button type="button" class="q113gp" data-zact="q112sh:gifts:'+q113Enc(p.who)+'"><span class="q113av" style="background:'+p.c+'">'+esc(p.ini)+'</span>'
+     +'<span class="q113gpn"><b>'+esc(p.who)+'</b><small><span class="q113gd">'+p.its.map(function(g){return '<i'+(g.got?' class="on"':'')+'></i>'}).join('')+'</span>'+n+' of '+p.its.length+' bought'+(p.open[0]?' · next: '+esc(p.open[0].title):'')+'</small></span>'
+     +(p.b?'<span class="q113bp">'+q113Pill(p.days)+'</span>':'')+'<span class="q113chev">'+q112Svg('r',12,2.8)+'</span></button>'}).join('')
+  +(!P.length?'<p class="q112none">No gift ideas yet. Tap + to add one.</p>':'')+'</div>'};
 
 /* ---------------- Applications: pinned apps with their real icons (Long keeps its one-strip look, Jae loved it) ---------------- */
 function q113AppsL(ap){return ap.id==='apps'?S.apps||[]:((classById(ap.id)||{}).links||[])}
