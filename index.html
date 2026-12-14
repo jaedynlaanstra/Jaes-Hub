@@ -7048,6 +7048,11 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 .q112 .q113clr2{font-size:12.5px;color:var(--accInk);white-space:nowrap}.q112 .q113clr2:hover{opacity:.72}
 .q112m .q113sdd{font:inherit;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;min-height:0;cursor:pointer;color:#33312C;margin:0 0 10px}.q112m .q113sdd b{font-weight:500;font-size:17px}
 .q113smenu{display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:12px;background:#F7F5F1;margin:0 0 10px}.q113smenu .q113pr.on{background:#fff}
+/* v317: the list picker in the full Shopping list floats over the list and scrolls, so the window never grows or jumps */
+.q113sddw{position:relative}
+.q113sddw .q113smenu{position:absolute;top:calc(100% - 4px);left:0;z-index:5;width:min(280px,100%);max-height:min(260px,45vh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #ECE8E1;box-shadow:0 10px 30px rgba(40,36,30,.14);margin:0}
+.q113sddw .q113smenu .q113pr{flex-shrink:0}
+.q113sddw .q113smenu .q113pr.on{background:#F3F1EC}
 .q113seg{display:inline-flex;background:#F3F1EC;border-radius:99px;padding:2px;margin:0 0 10px}
 .q113seg button{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:99px;border:0;background:none;color:#6B675F;min-height:0;cursor:pointer}.q113seg button.on{background:#fff;color:#33312C;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .q113shd{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#8A857B;padding:12px 0 2px}
@@ -7626,7 +7631,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v317';
+var BUILD='v318';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -29249,6 +29254,12 @@ function q113Wid(w){return String(w.id).replace(/:/g,'~')}
 ZACT.q113cur=function(wid,cid){q112St(wid).cur=cid;render()};
 ZACT.q113mcur=function(cid){if(view.modal){view.modal.a=cid;q112St(view.modal.b||'').cur=cid}render()};
 function q113Plus(act,label,cls){return '<button type="button" class="q113plus'+(cls?' '+cls:'')+'" data-zact="'+act+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+q112Svg('p',13,2.4)+'</button>'}
+/* v317: the Shopping widget's + opens the full list (the same one as "3 to get"), ready to type */
+/* the floating list picker stays inside the window: it only gets as tall as the room below it, then scrolls */
+(function(){var _ms=ZACT.q112mset;ZACT.q112mset=function(k,v){_ms.apply(this,arguments);if(k!=='sMenu')return;
+ var m=document.querySelector('.q113sddw .q113smenu'),md=m&&m.closest('.modal');if(!m||!md)return;
+ var room=md.getBoundingClientRect().bottom-m.getBoundingClientRect().top-12;m.style.maxHeight=Math.max(150,Math.min(260,room))+'px'}})();
+ZACT.q113sopen=function(cid,wid){q112Sheet('shop',{a:cid,b:wid});setTimeout(function(){var n=document.getElementById('q113sadd');if(n)n.focus()},60)};
 ZACT.q113add=function(wid){var st=q112St(wid);st.adding=true;render();setTimeout(function(){var n=document.getElementById('q113in-'+wid);if(n)n.focus()},30)};
 /* the inline add on a dark card */
 function q113DarkAdd(wid,key,ph){return '<label class="q113dadd">'+q112Svg('p',14,2.4)+'<input id="q113in-'+wid+'" data-q112in="'+key+'" data-q112w="'+wid+'" placeholder="'+esc(ph)+'" autocomplete="off"></label>'}
@@ -29342,7 +29353,7 @@ function q113Shop(w,sz){
  var seq=q113ShopSeq(c,tab,S2?open:open.concat(done),byStore),dw=q113DoneWord(tab);
  var h='<div class="q113sh"><button type="button" class="q113dd" data-zact="q113pop:shop:'+wid+'" aria-haspopup="menu" title="Change list"><b>'+esc(tb.name)+'</b>'+q112Svg('dn',12,2.6)+'</button><span class="q112sp"></span>'
   +(!S2&&gro?'<button type="button" class="q113vw'+(byStore?' on':'')+'" data-zact="q113sview:'+c.id+'" aria-pressed="'+byStore+'" aria-label="'+(byStore?'Show all items':'Group by store')+'" title="'+(byStore?'Show all items':'Group by store')+'">'+zI(ZIC.store,14)+'</button>':'')
-  +'<button type="button" class="q113wp" data-zact="q113add:'+wid+'" aria-label="Add an item" title="Add an item">'+q112Svg('p',14,2.4)+'</button></div>';
+  +'<button type="button" class="q113wp" data-zact="q113sopen:'+c.id+':'+wid+'" aria-label="Add an item" title="Add an item">'+q112Svg('p',14,2.4)+'</button></div>';
  if(L)h+='<div class="q113prog d"><span>'+done.length+' of '+items.length+' '+dw+'</span><i><b style="width:'+(items.length?Math.round(done.length/items.length*100):0)+'%"></b></i></div>';
  if(st.adding)h+='<label class="q113wadd"><input id="q113in-'+wid+'" data-q112in="shop~'+c.id+'~'+tab+'" data-q112w="'+wid+'" placeholder="Add to '+esc(tb.name)+'" autocomplete="off"></label>';
  h+='<div class="q113sg q112fit'+(M?' q113two':'')+(L?' l':'')+'">'+seq.map(function(e){if(e.head)return '<span class="q113hd">'+esc(e.head)+'</span>';var i=e.item,meta=L?(gro&&!byStore?q113StoreName(c,i.sec):tab==='wish'?(i.price?q113Money(i.price):''):''):'';
@@ -29373,8 +29384,8 @@ Q113ADD.shop=function(a,v){var c=classById(a[1]),tab=a[2];if(!c)return;
  else{c.tasks=c.tasks||[];var x={id:uid(),title:v,due:'',done:false};if(tab!=='gro')x.list=tab;c.tasks.unshift(touch(x))}save()};
 Q112SHEET.shop=function(m){var c=classById(m.a)||q113ShopPage();if(!c)return null;var st=q112St(m.b||''),tab=m.tab||q113ShopTab(c,st).id,T=q113ShopTabs(c),tb=T.filter(function(t){return t.id===tab})[0]||T[0];tab=tb.id;
  var gro=tab==='gro',byStore=gro&&q58Get('hub:q113sv:'+c.id,'all')==='store',items=q113ShopItems(c,tab),seq=q113ShopSeq(c,tab,items.filter(function(i){return !i.done}).concat(items.filter(function(i){return i.done})),byStore);
- return '<button type="button" class="q113sdd" data-zact="q112mset:sMenu:'+(m.sMenu?0:1)+'"><b>'+esc(tb.name)+'</b>'+q112Svg(m.sMenu?'up':'dn',13,2.4)+'</button>'
-  +(m.sMenu?'<div class="q113smenu">'+T.map(function(t){return q113PopRow('q113stab:'+(m.b||'')+':'+t.id,t.name,q113ShopItems(c,t.id).filter(function(i){return !i.done}).length,t.id===tab)}).join('')+'</div>':'')
+ return '<div class="q113sddw"><button type="button" class="q113sdd" data-zact="q112mset:sMenu:'+(m.sMenu?0:1)+'"><b>'+esc(tb.name)+'</b>'+q112Svg(m.sMenu?'up':'dn',13,2.4)+'</button>'
+  +(m.sMenu?'<div class="q113smenu">'+T.map(function(t){return q113PopRow('q113stab:'+(m.b||'')+':'+t.id,t.name,q113ShopItems(c,t.id).filter(function(i){return !i.done}).length,t.id===tab)}).join('')+'</div>':'')+'</div>'
   +(gro?'<div class="q113seg">'+[['all','All'],['store','By store']].map(function(v){var on=(byStore?'store':'all')===v[0];return '<button type="button" class="'+(on?'on':'')+'" data-zact="q113sview:'+c.id+':'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div>':'')
   +q112Field('q113sadd','shop~'+c.id+'~'+tab,'Add to '+tb.name)
   +'<div class="q112slist">'+seq.map(function(e){if(e.head)return '<span class="q113shd">'+esc(e.head)+'</span>';var i=e.item,tag=gro?(q113StoreName(c,i.sec)||'Any store'):tab==='gift'?(i.who||'For…'):'';
