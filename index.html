@@ -2892,6 +2892,12 @@ body.zdepth .z5grp,body.zdepth .z5top{background-image:linear-gradient(180deg,rg
 .z5cart .z3blocks{flex:1;gap:4px}
 .z5cart .z3blocks i{width:14px;height:14px;border-radius:4px}
 .z5cart>span{flex:none;font-size:12.5px;color:var(--ink3)}
+/* v319: on phones the Shopping tabs (All, Groceries, Shopping, Wishlist, Gifts) fit: the count sits under the name, and it can still slide sideways if names are long */
+@media(max-width:560px){.zshoptabs.q67tabs{overflow-x:auto;scrollbar-width:none;max-width:none!important}.zshoptabs.q67tabs::-webkit-scrollbar{display:none}
+ .zshoptabs.q67tabs button{flex:1 0 auto;flex-direction:column;gap:2px!important;padding:7px 6px!important;line-height:1.15}
+ .zshoptabs.q67tabs button svg{display:none}
+ .zshoptabs.q67tabs button span{font-size:13.5px!important;white-space:nowrap}
+ .zshoptabs.q67tabs em{min-width:0;height:auto;background:none;padding:0;font-size:11px;opacity:.75}}
 @media(max-width:480px){.z5tabs{gap:2px}.z5tabs button{padding:9px 4px;gap:5px}.z5tabs button svg{display:none}.z5tabs em{min-width:16px;height:18px;font-size:11px;padding:0 5px}}
 .z5empty{padding:10px 4px}
 @media(max-width:700px){.z5tabs button{padding:9px 6px;gap:6px}.z5tabs button span{font-size:14px}}
@@ -6716,16 +6722,22 @@ html body .q101po:hover{background:var(--card)}html body .q101po.on:hover{backgr
 /* v315: a gift's tick circle uses that person's colour (the same colour as their card), not green */
 .q109gc .q109gr .q109ck{border-color:var(--gk2,#cfcac0)}
 .q109gc .q109gr .q109ck.y{background:var(--gk,#8fae94);border-color:var(--gk,#8fae94)}
+/* v319: tap a person's name to fold their card */
+.q109gc .q109fold{background:none;border:0;padding:0;margin:0;min-height:0;font:inherit;font-size:15px;font-weight:500;color:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:4px}
+.q109gc .q109fold i{display:inline-flex;opacity:.55;transition:transform .2s}
+.q109gc.shut .q109fold i{transform:rotate(-90deg)}
+.q109gc.shut .q109ch{border-radius:17px}
+.q109bbs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 /* v317: the Spent row wears a light version of the person's colour; the colour picker in a person's menu */
 .q109gc .q109gft{border-top:0;border-radius:0 0 17px 17px;font-weight:500}
 .q109gc .q109gft b{color:inherit;font-size:16px;font-weight:600}
-.q109sws{display:flex;flex-wrap:wrap;gap:12px 8px;margin-top:4px}
-.q109sws .q109sw{margin:0!important;padding:0;height:auto!important;line-height:1.25;text-transform:none;letter-spacing:0;font-weight:400;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;width:48px;font-size:11.5px;color:var(--ink2,#6f6a5e)}
-.q109sws .q109sw input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none}
-.q109sws .q109sw i{display:block;flex-shrink:0;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.q109sw.auto i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)!important}
-.q109sw input:checked+i{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--ink2,#6f6a5e)}
-.q109sw input:focus-visible+i{outline:2px solid var(--ink2,#6f6a5e);outline-offset:4px}
+.q119pcs{display:flex;flex-wrap:wrap;gap:12px 8px;margin-top:4px}
+.q119pcs .q119pcw{margin:0!important;padding:0;height:auto!important;line-height:1.25;text-transform:none;letter-spacing:0;font-weight:400;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;width:48px;font-size:11.5px;color:var(--ink2,#6f6a5e)}
+.q119pcs .q119pcw input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;pointer-events:none}
+.q119pcs .q119pcw i{display:block;flex-shrink:0;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.q119pcw.auto i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)!important}
+.q119pcw input:checked+i{box-shadow:0 0 0 2px var(--card,#fff),0 0 0 4px var(--ink2,#6f6a5e)}
+.q119pcw input:focus-visible+i{outline:2px solid var(--ink2,#6f6a5e);outline-offset:4px}
 .q109gr.y .q109tt{text-decoration:line-through;color:#a19d93}
 .q109gr .q109ib{color:#8a857a;margin-top:-3px}
 .q109gr .q109ib:hover{background:#f6f4ef}
@@ -7631,7 +7643,7 @@ function applyTheme(){
  root.style.setProperty('--doneInk',hsl2hex(c[0],Math.min(c[1]*0.8,30),32));
 }
 
-var BUILD='v318';
+var BUILD='v319';
 /* data format version (v140 safety check). An app only syncs data whose format it understands: if the
    cloud copy was saved by a NEWER format (e.g. the coming School/Work/Personal spaces), this copy stops
    uploading and asks to update, so it can never quietly drop data it doesn't know about. Raise this
@@ -28712,8 +28724,13 @@ function q109Url(u){u=String(u||'').trim();return !u?'':/^https?:\/\//i.test(u)?
 /* v314: money spent = the prices of the gifts ticked as bought (always worked out, never stored) */
 function q109Spent(L){var t=0,none=0;L.forEach(function(g){if(!g.got)return;var p=+g.price||0;if(p>0)t+=Math.round(p*100);else none++});return {t:t/100,none:none}}
 function q109Price(v){v=String(v||'').replace(/[^0-9.,]/g,'');v=/^\d*,\d{1,2}$/.test(v)?v.replace(',','.'):v.replace(/,/g,'');return Math.round((parseFloat(v)||0)*100)/100}
+/* v319: fold a person's card down to just its header (remembered on this device, per page) */
+function q109Folds(c){try{return JSON.parse(q58Get('hub:q109fold:'+c.id,'[]'))||[]}catch(e){return []}}
+ZACT.q109fold=function(cid,key){var c=classById(cid);if(!c)return;var k=q109Key(key).toLowerCase(),F=q109Folds(c),i=F.indexOf(k);if(i<0)F.push(k);else F.splice(i,1);q58Set('hub:q109fold:'+cid,JSON.stringify(F));render()};
+ZACT.q109foldall=function(cid,on){var c=classById(cid);if(!c)return;var F=[];if(+on){var seen={};q109GPeople(c).forEach(function(p){seen[String(p.name).trim().toLowerCase()]=1});q109GiftsOf(c).forEach(function(g){seen[(String(g.who||'').trim()||'Anyone').toLowerCase()]=1});F=Object.keys(seen)}
+ q58Set('hub:q109fold:'+cid,JSON.stringify(F));render()};
 function q109Gifts(c){
- var G=q109GiftsOf(c),P=q109GPeople(c),V=q109V();
+ var G=q109GiftsOf(c),P=q109GPeople(c),V=q109V(),FOLD=q109Folds(c);
  var last=q109Get('hub:q109who:'+c.id,''),ppl=q109People(c);
  var add='<section class="q109gadd"><input id="q109gi" data-zenter="q109gadd:'+c.id+'" placeholder="Gift idea, like a cozy blanket" autocomplete="off" aria-label="Gift idea">'
   +'<input id="q109gw" list="q109gwl" data-zenter="q109gadd:'+c.id+'" placeholder="Who it’s for" value="'+esc(last)+'" autocomplete="off" aria-label="Who it’s for"><datalist id="q109gwl">'+ppl.map(function(p){return '<option value="'+esc(p)+'">'}).join('')+'</datalist>'
@@ -28730,7 +28747,7 @@ function q109Gifts(c){
  if(!order.length)return add+'<div class="q109bar"><span></span>'+pbtn+'</div>'+pbox+'<section class="q109gempty">'+zI(Q109GIFT,28)+'<b>Gift ideas, all in one place</b><p>Add an idea and who it’s for, or add your people first with + Add person. Each person gets their own card, and you can tick an idea off once you’ve bought it.</p></section>';
  order.sort(function(a,b){if((a==='anyone')!==(b==='anyone'))return a==='anyone'?1:-1;return by[a].name.localeCompare(by[b].name)});
  var bought=G.filter(function(g){return g.got}).length;
- var cards=order.map(function(k){var p=by[k],open=p.L.filter(function(g){return !g.got}),got=p.L.filter(function(g){return g.got}),hue=q109HueOf(p.p,p.name);
+ var cards=order.map(function(k){var p=by[k],open=p.L.filter(function(g){return !g.got}),got=p.L.filter(function(g){return g.got}),hue=q109HueOf(p.p,p.name),shut=FOLD.indexOf(k)>=0;
   var tint='hsl('+hue+' 32% 93%)',ink='hsl('+hue+' 24% 38%)',key=encodeURIComponent(p.name).replace(/%/g,'~'),adding=V.gadd===k;
   var row=function(g){var links=(g.links||[]).filter(Boolean);
    return '<div class="q109gr'+(g.got?' y':'')+'"><button class="q109ck'+(g.got?' y':'')+'" data-zact="q109ggot:'+c.id+':'+g.id+'" aria-label="'+(g.got?'Mark not bought':'Mark bought')+'">'+(g.got?'✓':'')+'</button>'
@@ -28742,13 +28759,15 @@ function q109Gifts(c){
     +'<button class="q109ib" data-zact="q109gedit:'+c.id+':'+g.id+'" aria-label="Links, price and notes for '+esc(g.title)+'">'+zI(ZIC.dots,16)+'</button></div>'};
   var body=(adding?'<div class="q109inl q109ginl"><input id="q109gi2" data-zenter="q109gin:'+c.id+':'+key+'" placeholder="Gift idea" autocomplete="off" enterkeyhint="done" aria-label="Gift idea for '+esc(p.name)+'"><button class="q109send" data-zact="q109gin:'+c.id+':'+key+'" aria-label="Add this gift idea">'+zI(ZIC.plus,18)+'</button></div>':'')
    +(open.length?open.map(row).join(''):(adding?'':'<p class="q109empty">'+(got.length?'All bought. Nice.':'No ideas yet. Tap + to add one.')+'</p>'))+got.map(row).join('');
-  return '<section class="q109card q109gc" style="--gk:hsl('+hue+' 30% 55%);--gk2:hsl('+hue+' 26% 78%);--gink:'+ink+'"><div class="q109ch" style="background:'+tint+'"><span class="q109sq" style="background:#fff;color:'+ink+'">'+esc(q109Abbr(p.name))+'</span><b class="q109cn">'+esc(p.name)+'</b>'
+  return '<section class="q109card q109gc'+(shut?' shut':'')+'" style="--gk:hsl('+hue+' 30% 55%);--gk2:hsl('+hue+' 26% 78%);--gink:'+ink+'"><div class="q109ch" style="background:'+tint+'"><span class="q109sq" style="background:#fff;color:'+ink+'">'+esc(q109Abbr(p.name))+'</span><button type="button" class="q109cn q109fold" data-zact="q109fold:'+c.id+':'+key+'" aria-expanded="'+!shut+'" title="'+(shut?'Show':'Hide')+' '+esc(p.name)+'’s ideas">'+esc(p.name)+'<i>'+zI('<path d="m6 9 6 6 6-6"/>',14)+'</i></button>'
    +(got.length?'<span class="q109pill" style="color:'+ink+'">'+got.length+' bought</span>':'')+'<span class="q109pill q109cnt" style="color:'+ink+'">'+open.length+'</span>'
    +'<button class="q109ib" style="color:'+ink+'" data-zact="q109gnew:'+c.id+':'+(k==='anyone'&&!p.p?'':key)+'" aria-label="Add a gift idea for '+esc(p.name)+'">'+zI(ZIC.plus,16)+'</button>'
    +(k==='anyone'&&!p.p?'':'<button class="q109ib" style="color:'+ink+'" data-zact="q109pedit:'+c.id+':'+key+'" aria-label="Rename or remove '+esc(p.name)+'">'+zI(ZIC.dots,16)+'</button>')+'</div>'
-   +'<div class="q109cb">'+body+'</div>'+(got.length?'<div class="q109gft" style="background:hsl('+hue+' 34% 96.5%);color:'+ink+'"><span>Spent on '+(k==='anyone'?'these':esc(p.name))+'</span><b>'+money(q109Spent(got).t)+'</b></div>':'')+'</section>'}).join('');
+   +(shut?'':'<div class="q109cb">'+body+'</div>'+(got.length?'<div class="q109gft" style="background:hsl('+hue+' 34% 96.5%);color:'+ink+'"><span>Spent on '+(k==='anyone'?'these':esc(p.name))+'</span><b>'+money(q109Spent(got).t)+'</b></div>':''))+'</section>'}).join('');
  var sp=q109Spent(G),tot='<section class="q109tot"><div><span class="q109eye">Total spent</span><b>'+money(sp.t)+'</b></div><p>'+(bought?bought+' gift'+(bought===1?'':'s')+' bought'+(sp.none?'<br>'+sp.none+' with no price yet':''):'Tick a gift when you buy it and it adds up here')+'</p></section>';
- return add+'<div class="q109bar"><span>'+G.length+' idea'+(G.length===1?'':'s')+' · '+bought+' bought</span>'+pbtn+'</div>'+pbox+(G.length?tot:'')+'<div class="q109grid">'+cards+'</div>';
+ var allShut=order.every(function(k){return FOLD.indexOf(k)>=0});
+ var fbtn='<button class="q109padd q109fall" data-zact="q109foldall:'+c.id+':'+(allShut?0:1)+'">'+(allShut?'Open all':'Fold all')+'</button>';
+ return add+'<div class="q109bar"><span>'+G.length+' idea'+(G.length===1?'':'s')+' · '+bought+' bought</span><span class="q109bbs">'+fbtn+pbtn+'</span></div>'+pbox+(G.length?tot:'')+'<div class="q109grid">'+cards+'</div>';
 }
 ZACT.q109gadd=function(cid){
  var c=classById(cid);if(!c)return;var i=document.getElementById('q109gi'),t=i&&i.value.trim();if(!t){if(i)i.focus();return}
@@ -28784,9 +28803,9 @@ ZACT.q109pedit=function(cid,key){zOpen('q109person',{cid:cid,name:q109Key(key)})
 ZM.q109person={html:function(m){
  var c=classById(m.cid);if(!c)return null;var n=q109GiftsOf(c).filter(function(g){return String(g.who||'').trim().toLowerCase()===m.name.toLowerCase()}).length;
  return '<h3>'+esc(m.name)+'</h3><div class="field"><label for="q109pn">Name</label><input id="q109pn" value="'+esc(m.name)+'" autocomplete="off"></div>'
-  +'<div class="field"><label>Colour</label><div class="q109sws" role="radiogroup" aria-label="Colour">'+(function(){var pp=q109PersonOf(c,m.name),cur=pp&&pp.hue!=null&&pp.hue!==''?String(pp.hue):'';
-    return '<label class="q109sw auto" title="Automatic"><input type="radio" name="q109pc" value=""'+(cur===''?' checked':'')+'><i style="background:hsl('+zWishHue(m.name)+' 32% 86%)"></i><span>Auto</span></label>'
-     +Q109HUES.map(function(h){return '<label class="q109sw" title="'+h[0]+'"><input type="radio" name="q109pc" value="'+h[1]+'"'+(cur===String(h[1])?' checked':'')+'><i style="background:hsl('+h[1]+' 40% 72%)"></i><span>'+h[0]+'</span></label>'}).join('')})()+'</div></div>'
+  +'<div class="field"><label>Colour</label><div class="q119pcs" role="radiogroup" aria-label="Colour">'+(function(){var pp=q109PersonOf(c,m.name),cur=pp&&pp.hue!=null&&pp.hue!==''?String(pp.hue):'';
+    return '<label class="q119pcw auto" title="Automatic"><input type="radio" name="q109pc" value=""'+(cur===''?' checked':'')+'><i style="background:hsl('+zWishHue(m.name)+' 32% 86%)"></i><span>Auto</span></label>'
+     +Q109HUES.map(function(h){return '<label class="q119pcw" title="'+h[0]+'"><input type="radio" name="q109pc" value="'+h[1]+'"'+(cur===String(h[1])?' checked':'')+'><i style="background:hsl('+h[1]+' 40% 72%)"></i><span>'+h[0]+'</span></label>'}).join('')})()+'</div></div>'
   +'<p class="hint" style="margin:2px 0 0">'+(n?n+' gift idea'+(n===1?'':'s')+' for '+esc(m.name)+'.':'No gift ideas yet.')+'</p>';
 },save:function(m){
  var c=classById(m.cid);if(!c)return;var nn=zv('q109pn'),lo=m.name.toLowerCase();if(!nn)return;
